@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Montage · Aile volante</title>
+  <meta name="description" content="Fabrication de l'aile volante : découpe laser des nervures, impression 3D des autres pièces, montage.">
+  <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <div class="progression" aria-hidden="true"></div>
+  <header class="entete">
+    <div class="conteneur">
+      <a class="marque" href="index.html">
+        <svg width="34" height="18" viewBox="0 0 34 18" aria-hidden="true"><path d="M17 1 33 13 26 15 17 9 8 15 1 13Z" fill="currentColor"/></svg>
+        Aile volante
+      </a>
+      <button class="bouton-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+      <ul class="menu" id="menu">
+        <li><a href="montage.html" aria-current="page">Montage</a></li>
+        <li><a href="essais.html">Essais en vol</a></li>
+        <li><a class="bouton-rapport" href="rapport/rapport.pdf" target="_blank" rel="noopener" data-rapport>Rapport</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="bandeau">
+      <div class="conteneur">
+        <p class="capitales surtitre">Montage</p>
+        <h1>De la CAO à l'avion</h1>
+        <p>Les nervures sortent de la découpeuse laser, presque tout le reste de l'imprimante 3D. Voici comment l'avion a été fabriqué, et pourquoi chaque pièce a son procédé.</p>
+      </div>
+    </section>
+
+    <section class="bloc">
+      <div class="conteneur">
+        <ul class="chiffres">
+          <li><span class="chiffre" data-compteur="1000">1000<small>mm</small></span><span class="doux">d'envergure</span></li>
+          <li><span class="chiffre" data-compteur="544">544<small>g</small></span><span class="doux">en ordre de vol</span></li>
+          <li><span class="chiffre" data-compteur="14">14</span><span class="doux">nervures découpées au laser</span></li>
+          <li><span class="chiffre" data-compteur="10">10<small>°</small></span><span class="doux">de flèche au bord d'attaque</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bloc">
+      <div class="conteneur">
+        <h2>Le montage en accéléré</h2>
+        <div id="timelapse"></div>
+      </div>
+    </section>
+
+    <section class="bloc" id="procedes">
+      <div class="conteneur">
+        <h2>Deux procédés</h2>
+        <div class="deux-colonnes">
+          <article class="carte" style="--c:#d8b27a">
+            <p class="capitales surtitre">Découpe laser</p>
+            <h3>Pour les pièces plates</h3>
+            <p>Un faisceau focalisé brûle le bois le long du contour dessiné. Une plaque entière est découpée en quelques minutes, au dixième de millimètre près, sans support ni reprise.</p>
+            <ul>
+              <li>Très rapide, profil exact</li>
+              <li>Bois léger, rigide dans son plan</li>
+              <li>Limité aux formes planes d'épaisseur constante</li>
+              <li>Les trous sont découpés avant le contour extérieur : sinon la pièce, libérée, bougerait pendant la découpe</li>
+            </ul>
+          </article>
+          <article class="carte" style="--c:#9aa3b2">
+            <p class="capitales surtitre">Impression 3D (dépôt de fil)</p>
+            <h3>Pour les formes en volume</h3>
+            <p>La buse dépose un fil de plastique fondu couche par couche. Le PLA-Aero mousse en sortant de la buse : à débit réduit, il remplit le même volume avec beaucoup moins de matière.</p>
+            <ul>
+              <li>Formes libres : nez du profil, winglets, nacelle</li>
+              <li>Logements aux cotes des composants, sans ajustage</li>
+              <li>Lent : plusieurs heures par pièce</li>
+              <li>Plus lourd que le bois si parois et remplissage ne sont pas réglés au plus juste</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloc">
+      <div class="conteneur">
+        <h2>Quelle pièce, quel procédé</h2>
+        <div class="defilable">
+          <table class="procedes">
+            <thead><tr><th>Pièce</th><th>Procédé</th><th>Matériau</th><th>Pourquoi</th></tr></thead>
+            <tbody id="table-pieces"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloc bloc-sombre">
+      <div class="conteneur">
+        <h2>Réglages d'impression</h2>
+        <ul class="chiffres">
+          <li><span class="chiffre" data-compteur="220">220<small>°C</small></span><span class="doux">à la buse, pour faire mousser le PLA-Aero</span></li>
+          <li><span class="chiffre" data-compteur="0.6">0,6</span><span class="doux">facteur de débit : le moussage compense</span></li>
+          <li><span class="chiffre" data-compteur="3">3</span><span class="doux">parois</span></li>
+          <li><span class="chiffre" data-compteur="15">15<small>%</small></span><span class="doux">de remplissage gyroïde (0 % pour le bord d'attaque)</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bloc">
+      <div class="conteneur">
+        <h2>Ordre de montage</h2>
+        <p class="a-completer">[À CONFIRMER : ordre réellement suivi par l'équipe]</p>
+        <ol class="etapes">
+          <li><h3>Nervures sur le longeron</h3><p>Les nervures sont enfilées sur le tube carbone ; le trou carré fixe leur angle.</p></li>
+          <li><h3>Clé centrale</h3><p>Les deux longerons sont réunis par la clé, à l'angle de la flèche et du dièdre.</p></li>
+          <li><h3>Bords d'attaque et de fuite</h3><p>Les coffrages imprimés sont collés devant et derrière les nervures.</p></li>
+          <li><h3>Saumons et nacelle</h3><p>Winglets en bout d'aile, nacelle au centre avec la gouverne.</p></li>
+          <li><h3>Entoilage</h3><p>Le film thermorétractable ferme l'aile entre les bords d'attaque et de fuite.</p></li>
+          <li><h3>Électronique et centrage</h3><p>Carte, servo et batterie dans la nacelle ; la batterie règle le centre de gravité.</p></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <span>Aircraft Design &amp; Rapid Prototyping · IPSA</span>
+      <span>Modèle issu de la CAO CATIA de l'équipe</span>
+    </div>
+  </footer>
+
+  <script type="module" src="js/commun.js"></script>
+  <script type="module" src="js/montage.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "_aide": "Un objet par vol, du plus ancien au plus récent. statut : prevu, reussi, echec ou partiel. youtube : identifiant de la vidéo (vide si aucune).",
+  "vols": [
+    {
+      "titre": "Plané à la main",
+      "date": "[À COMPLÉTER]",
+      "statut": "prevu",
+      "lieu": "[À COMPLÉTER]",
+      "conditions": "[À COMPLÉTER : vent, température]",
+      "configuration": "544 g, centre de gravité à 61,9 mm du bord d'attaque, gouverne légèrement cabrée",
+      "youtube": "",
+      "objectif": "Vérifier le centrage et le réglage de la gouverne avant le premier lancer à la catapulte.",
+      "retex": {
+        "constat": "[À COMPLÉTER]",
+        "cause": "[À COMPLÉTER]",
+        "correction": "[À COMPLÉTER]"
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Essais en vol · Aile volante</title>
+  <meta name="description" content="Essais en vol de l'aile volante : vidéos et retours d'expérience.">
+  <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <div class="progression" aria-hidden="true"></div>
+  <header class="entete">
+    <div class="conteneur">
+      <a class="marque" href="index.html">
+        <svg width="34" height="18" viewBox="0 0 34 18" aria-hidden="true"><path d="M17 1 33 13 26 15 17 9 8 15 1 13Z" fill="currentColor"/></svg>
+        Aile volante
+      </a>
+      <button class="bouton-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+      <ul class="menu" id="menu">
+        <li><a href="montage.html">Montage</a></li>
+        <li><a href="essais.html" aria-current="page">Essais en vol</a></li>
+        <li><a class="bouton-rapport" href="rapport/rapport.pdf" target="_blank" rel="noopener" data-rapport>Rapport</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="bandeau">
+      <div class="conteneur">
+        <p class="capitales surtitre">Essais en vol</p>
+        <h1>Vols et retours d'expérience</h1>
+        <p>Chaque essai, sa vidéo et ce qu'on en a appris : le constat, sa cause et la correction apportée pour le vol suivant.</p>
+      </div>
+    </section>
+
+    <section class="bloc">
+      <div class="conteneur">
+        <div class="vols" id="vols"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <span>Aircraft Design &amp; Rapid Prototyping · IPSA</span>
+      <span>Modèle issu de la CAO CATIA de l'équipe</span>
+    </div>
+  </footer>
+
+  <script type="module" src="js/commun.js"></script>
+  <script type="module" src="js/essais.js"></script>
+</body>
+</html>

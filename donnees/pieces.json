@@ -1,0 +1,155 @@
+{
+  "_aide": "Une fiche par famille de pièces ; les pièces gauche et droite partagent la fiche. Les champs marqués [À COMPLÉTER] s'affichent en évidence sur le site.",
+  "nervure": {
+    "titre": "Nervures",
+    "nombre": "14 (7 par demi-aile)",
+    "procede": "laser",
+    "materiau": "[À CONFIRMER : balsa ou contreplaqué] de 3 mm",
+    "masse": "[À COMPLÉTER]",
+    "reglages": [
+      "Plaque de 3 mm",
+      "Trou carré 10 × 10 mm pour le longeron",
+      "[À COMPLÉTER : puissance, vitesse]"
+    ],
+    "pourquoi": "Une nervure est une pièce plate : la découpe laser la produit en quelques secondes, avec le profil exact du dessin et sans support. Le bois est bien plus léger que du PLA plein à épaisseur égale, et le trou carré bloque la rotation de la nervure sur le longeron."
+  },
+  "ba": {
+    "titre": "Bord d'attaque",
+    "nombre": "2 (un par demi-aile, imprimé en deux tronçons)",
+    "procede": "impression",
+    "materiau": "PLA-Aero (PLA moussant), 220 °C, débit 0,6",
+    "masse": "[À COMPLÉTER : environ 40 g estimés par demi-aile]",
+    "reglages": [
+      "Bambu Lab X2D",
+      "Imprimé debout, envergure à la verticale",
+      "3 parois, remplissage 0 %",
+      "Supports en arbre"
+    ],
+    "pourquoi": "Le bord d'attaque doit reproduire exactement le nez du profil LA2573A : c'est la zone où la forme compte le plus pour l'aérodynamique. Le coffrage imprimé en D garde cette forme et rigidifie l'aile en torsion. Imprimé debout, le profil est dessiné couche par couche sans marches visibles sur le nez."
+  },
+  "bf": {
+    "titre": "Bord de fuite",
+    "nombre": "2",
+    "procede": "impression",
+    "materiau": "PLA-Aero, 220 °C",
+    "masse": "[À COMPLÉTER : environ 27 g estimés par côté]",
+    "reglages": [
+      "[À COMPLÉTER : orientation, parois, remplissage]"
+    ],
+    "pourquoi": "Le bord de fuite porte le relèvement (reflex) du profil, qui rend l'aile volante stable sans empennage. Il doit être fin et rigide : l'impression donne cette forme directement, là où du bois devrait être poncé à la main."
+  },
+  "saumon": {
+    "titre": "Saumon et winglet",
+    "nombre": "2",
+    "procede": "impression",
+    "materiau": "PLA-Aero, 220 °C",
+    "masse": "[À COMPLÉTER : environ 15 g estimés par côté]",
+    "reglages": [
+      "3 parois",
+      "Remplissage gyroïde 15 %"
+    ],
+    "pourquoi": "Le winglet joue le rôle de dérive : il stabilise l'avion en lacet. Sa forme en trois dimensions (profil NACA 0008, raccord au saumon) serait très longue à fabriquer autrement qu'en impression."
+  },
+  "gouverne": {
+    "titre": "Gouverne centrale",
+    "nombre": "1",
+    "procede": "impression",
+    "materiau": "PLA-Aero, 220 °C",
+    "masse": "[À COMPLÉTER : environ 10 g estimés]",
+    "reglages": [
+      "3 parois",
+      "Remplissage gyroïde 15 %",
+      "70 × 45 mm, articulée à 74 % de la corde"
+    ],
+    "pourquoi": "La gouverne est commandée par le servo et le pilote automatique. Imprimée, elle reprend exactement le profil de la nacelle et intègre ses axes d'articulation."
+  },
+  "corps_central": {
+    "titre": "Nacelle centrale",
+    "nombre": "1",
+    "procede": "impression",
+    "materiau": "PLA-Aero, 220 °C",
+    "masse": "[À COMPLÉTER : environ 69 g estimés]",
+    "reglages": [
+      "[À CONFIRMER : 3 parois, remplissage 15 %]"
+    ],
+    "pourquoi": "La nacelle loge la carte, la batterie et le servo, et reçoit le crochet de catapulte. Ses logements sont dessinés aux cotes des composants : l'impression les produit sans ajustage."
+  },
+  "cle": {
+    "titre": "Clé de longeron",
+    "nombre": "1",
+    "procede": "impression",
+    "materiau": "[À CONFIRMER]",
+    "masse": "[À COMPLÉTER]",
+    "reglages": [
+      "[À COMPLÉTER]"
+    ],
+    "pourquoi": "Elle relie les deux longerons au centre de l'avion, avec l'angle de la flèche et du dièdre."
+  },
+  "longeron": {
+    "titre": "Longerons",
+    "nombre": "2",
+    "procede": "achete",
+    "materiau": "Tube carré en carbone 10 × 10 mm",
+    "masse": "[À COMPLÉTER : environ 27 g estimés par côté]",
+    "reglages": [
+      "Coupé à longueur"
+    ],
+    "pourquoi": "Le longeron reprend la flexion de l'aile. Le carbone est imbattable en rigidité pour sa masse, et la section carrée empêche les nervures de tourner."
+  },
+  "carte": {
+    "titre": "Carte électronique",
+    "nombre": "1",
+    "procede": "achete",
+    "materiau": "[À COMPLÉTER : carte et centrale inertielle]",
+    "masse": "[À COMPLÉTER]",
+    "reglages": [],
+    "pourquoi": "Elle détecte le lancement à la catapulte et fait tourner le pilote automatique en tangage."
+  },
+  "module": {
+    "titre": "Module électronique",
+    "nombre": "1",
+    "procede": "achete",
+    "materiau": "[À COMPLÉTER : nom du module]",
+    "masse": "[À COMPLÉTER]",
+    "reglages": [],
+    "pourquoi": "[À COMPLÉTER]"
+  },
+  "servo": {
+    "titre": "Servomoteur",
+    "nombre": "1",
+    "procede": "achete",
+    "materiau": "[À COMPLÉTER : référence]",
+    "masse": "[À COMPLÉTER]",
+    "reglages": [],
+    "pourquoi": "Il braque la gouverne centrale sur ordre du pilote automatique."
+  },
+  "batterie": {
+    "titre": "Batterie",
+    "nombre": "1",
+    "procede": "achete",
+    "materiau": "[À COMPLÉTER : référence]",
+    "masse": "55 g",
+    "reglages": [],
+    "pourquoi": "Placée le plus en arrière possible dans la nacelle : c'est elle qui règle le centrage."
+  },
+  "piece": {
+    "titre": "Pièce à identifier",
+    "nombre": "2",
+    "procede": "achete",
+    "materiau": "[À COMPLÉTER]",
+    "masse": "[À COMPLÉTER]",
+    "reglages": [],
+    "pourquoi": "[À COMPLÉTER : petite pièce plate posée sur le longeron vers le milieu de chaque demi-aile]"
+  },
+  "film": {
+    "titre": "Film thermorétractable",
+    "nombre": "2 (extrados et intrados de chaque demi-aile)",
+    "procede": "manuel",
+    "materiau": "[À COMPLÉTER : référence du film]",
+    "masse": "[À COMPLÉTER]",
+    "reglages": [
+      "Tendu au fer puis rétracté au pistolet à air chaud"
+    ],
+    "pourquoi": "Entre le bord d'attaque et le bord de fuite, l'aile n'est faite que de nervures : le film ferme la surface pour quelques grammes seulement. Il n'apparaît pas dans la CAO, il est reconstruit ici d'après le profil."
+  }
+}

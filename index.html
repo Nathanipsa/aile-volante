@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aile volante : prototype IPSA</title>
+  <meta name="description" content="Aile volante de 1 m conçue et fabriquée en prototypage rapide : modèle 3D, procédés de fabrication, essais en vol et rapport.">
+  <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script type="importmap">
+    { "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+    } }
+  </script>
+</head>
+<body>
+  <div class="progression" aria-hidden="true"></div>
+  <header class="entete">
+    <div class="conteneur">
+      <a class="marque" href="index.html">
+        <svg width="34" height="18" viewBox="0 0 34 18" aria-hidden="true"><path d="M17 1 33 13 26 15 17 9 8 15 1 13Z" fill="currentColor"/></svg>
+        Aile volante
+      </a>
+      <button class="bouton-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+      <ul class="menu" id="menu">
+        <li><a href="montage.html">Montage</a></li>
+        <li><a href="essais.html">Essais en vol</a></li>
+        <li><a class="bouton-rapport" href="rapport/rapport.pdf" target="_blank" rel="noopener" data-rapport>Rapport</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="scene" aria-label="Modèle 3D de l'aile volante">
+      <div class="scene-collante">
+        <canvas id="vue-avion" aria-hidden="true"></canvas>
+        <div class="etiquette" aria-hidden="true"></div>
+
+        <div class="scene-texte scene-heros conteneur">
+          <p class="capitales surtitre">Prototypage rapide · IPSA</p>
+          <h1>Aile <span class="accent">volante</span></h1>
+          <p>Un mètre d'envergure, 544&nbsp;g, lancée à la catapulte et stabilisée par un pilote automatique. Faites-la tourner à la souris, puis descendez pour la démonter.</p>
+        </div>
+
+        <div class="scene-texte scene-eclate cache">
+          <p class="capitales surtitre">Vue éclatée</p>
+          <h2>Pièce par pièce</h2>
+          <p>Cliquez sur une pièce pour voir comment elle a été fabriquée.</p>
+          <div class="legende-procedes">
+            <span style="--c:#d8b27a">Découpe laser</span>
+            <span style="--c:#ece9e2">Impression 3D</span>
+            <span style="--c:#5d6b80">Du commerce</span>
+          </div>
+        </div>
+
+        <span class="indice-defiler">Défiler</span>
+
+        <ul class="liste-pieces" aria-label="Pièces de l'avion"></ul>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="fabrication" aria-labelledby="fabrication-titre">
+    <button class="fermer" aria-label="Fermer">×</button>
+    <div class="fabrication-vue">
+      <canvas></canvas>
+      <span class="fabrication-etat"></span>
+    </div>
+    <div class="fabrication-fiche">
+      <p class="capitales surtitre fabrication-procede"></p>
+      <h2 id="fabrication-titre"></h2>
+      <p class="doux fabrication-nombre"></p>
+      <dl>
+        <dt>Matériau</dt><dd class="fabrication-materiau"></dd>
+        <dt>Masse</dt><dd class="fabrication-masse"></dd>
+      </dl>
+      <ul class="fabrication-reglages"></ul>
+      <h3 style="margin-top:1.4rem">Pourquoi ce procédé</h3>
+      <p class="pourquoi"></p>
+      <div class="fabrication-actions">
+        <button class="bouton bouton-plein rejouer">Rejouer</button>
+        <a class="bouton" href="montage.html#procedes">Les procédés</a>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <span>Aircraft Design &amp; Rapid Prototyping · IPSA</span>
+      <span>Modèle issu de la CAO CATIA de l'équipe</span>
+    </div>
+  </footer>
+
+  <script type="module" src="js/commun.js"></script>
+  <script type="module" src="js/scene.js"></script>
+</body>
+</html>
