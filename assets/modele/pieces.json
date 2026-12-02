@@ -1,0 +1,266 @@
+{
+ "ba_d": {
+  "categorie": "imprime",
+  "eclate": [
+   60.0,
+   0.0,
+   -150.0
+  ]
+ },
+ "ba_g": {
+  "categorie": "imprime",
+  "eclate": [
+   -60.0,
+   0.0,
+   -150.0
+  ]
+ },
+ "batterie": {
+  "categorie": "electronique",
+  "eclate": [
+   0.0,
+   70.0,
+   0.0
+  ]
+ },
+ "bf_d": {
+  "categorie": "imprime",
+  "eclate": [
+   60.0,
+   0.0,
+   150.0
+  ]
+ },
+ "bf_g": {
+  "categorie": "imprime",
+  "eclate": [
+   -60.0,
+   0.0,
+   150.0
+  ]
+ },
+ "carte": {
+  "categorie": "electronique",
+  "eclate": [
+   0.0,
+   150.0,
+   0.0
+  ]
+ },
+ "cle": {
+  "categorie": "imprime",
+  "eclate": [
+   0.0,
+   230.0,
+   0.0
+  ]
+ },
+ "corps_central": {
+  "categorie": "imprime",
+  "eclate": [
+   0.0,
+   -90.0,
+   0.0
+  ]
+ },
+ "film_d": {
+  "categorie": "film",
+  "eclate": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "film_g": {
+  "categorie": "film",
+  "eclate": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "gouverne": {
+  "categorie": "imprime",
+  "eclate": [
+   0.0,
+   -40.0,
+   140.0
+  ]
+ },
+ "longeron_d": {
+  "categorie": "achete",
+  "eclate": [
+   30.0,
+   140.0,
+   0.0
+  ]
+ },
+ "longeron_g": {
+  "categorie": "achete",
+  "eclate": [
+   -30.0,
+   140.0,
+   0.0
+  ]
+ },
+ "module": {
+  "categorie": "electronique",
+  "eclate": [
+   0.0,
+   110.0,
+   -60.0
+  ]
+ },
+ "nervure_d1": {
+  "categorie": "nervure",
+  "eclate": [
+   65.0,
+   72.0,
+   0.0
+  ]
+ },
+ "nervure_d2": {
+  "categorie": "nervure",
+  "eclate": [
+   90.0,
+   84.0,
+   0.0
+  ]
+ },
+ "nervure_d3": {
+  "categorie": "nervure",
+  "eclate": [
+   115.0,
+   96.0,
+   0.0
+  ]
+ },
+ "nervure_d4": {
+  "categorie": "nervure",
+  "eclate": [
+   140.0,
+   108.0,
+   0.0
+  ]
+ },
+ "nervure_d5": {
+  "categorie": "nervure",
+  "eclate": [
+   165.0,
+   120.0,
+   0.0
+  ]
+ },
+ "nervure_d6": {
+  "categorie": "nervure",
+  "eclate": [
+   190.0,
+   132.0,
+   0.0
+  ]
+ },
+ "nervure_d7": {
+  "categorie": "nervure",
+  "eclate": [
+   215.0,
+   144.0,
+   0.0
+  ]
+ },
+ "nervure_g1": {
+  "categorie": "nervure",
+  "eclate": [
+   -65.0,
+   72.0,
+   0.0
+  ]
+ },
+ "nervure_g2": {
+  "categorie": "nervure",
+  "eclate": [
+   -90.0,
+   84.0,
+   0.0
+  ]
+ },
+ "nervure_g3": {
+  "categorie": "nervure",
+  "eclate": [
+   -115.0,
+   96.0,
+   0.0
+  ]
+ },
+ "nervure_g4": {
+  "categorie": "nervure",
+  "eclate": [
+   -140.0,
+   108.0,
+   0.0
+  ]
+ },
+ "nervure_g5": {
+  "categorie": "nervure",
+  "eclate": [
+   -165.0,
+   120.0,
+   0.0
+  ]
+ },
+ "nervure_g6": {
+  "categorie": "nervure",
+  "eclate": [
+   -190.0,
+   132.0,
+   0.0
+  ]
+ },
+ "nervure_g7": {
+  "categorie": "nervure",
+  "eclate": [
+   -215.0,
+   144.0,
+   0.0
+  ]
+ },
+ "piece_d": {
+  "categorie": "inconnue",
+  "eclate": [
+   60.0,
+   180.0,
+   0.0
+  ]
+ },
+ "piece_g": {
+  "categorie": "inconnue",
+  "eclate": [
+   -60.0,
+   180.0,
+   0.0
+  ]
+ },
+ "saumon_d": {
+  "categorie": "imprime",
+  "eclate": [
+   280.0,
+   30.0,
+   40.0
+  ]
+ },
+ "saumon_g": {
+  "categorie": "imprime",
+  "eclate": [
+   -280.0,
+   30.0,
+   40.0
+  ]
+ },
+ "servo": {
+  "categorie": "electronique",
+  "eclate": [
+   0.0,
+   190.0,
+   20.0
+  ]
+ }
+}
