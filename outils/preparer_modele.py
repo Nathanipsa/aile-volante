@@ -1,6 +1,6 @@
-"""Prépare le modèle 3D du site à partir des STL de CATIA.
+"""Prépare le modèle 3D de la V1 à partir des STL de CATIA (V2 : preparer_v2.py).
 
-Écrit dans assets/modele/ :
+Écrit dans assets/modele/v1/ :
   - avion.glb          : un nœud nommé par pièce, repère three.js (Y en haut), en mm ;
   - trajectoires.json  : contour de chaque nervure (laser) et contours par couche des
                          pièces imprimées (buse), en mm.
@@ -13,6 +13,7 @@ l'autre) : si le STL est réexporté, relancer avec --lister et mettre à jour B
 """
 import argparse
 import json
+import os
 import struct
 from pathlib import Path
 
@@ -22,7 +23,7 @@ import numpy as np
 
 SITE = Path(__file__).resolve().parent.parent
 PROJET = SITE.parent
-SORTIE = SITE / "assets" / "modele"
+SORTIE = SITE / "assets" / "modele" / "v1"
 
 # Le film thermorétractable n'est pas dans la CAO : il est construit d'après geometrie.py
 # entre le BA (0,20 c) et le BF (0,80 c), décollé de EPAISSEUR_FILM pour ne pas se
@@ -34,7 +35,7 @@ EPAISSEUR_FILM = 0.4
 # Rang du bloc dans Avion.stl → (id de la pièce, catégorie). Plusieurs blocs peuvent
 # former une même pièce. Le bloc 1 (ancien corps central) est remplacé par --central.
 BLOCS = {
-    0: ("carte", "electronique"),
+    0: ("coque", "imprime"),
     2: ("nervure_d1", "nervure"), 3: ("nervure_d2", "nervure"), 4: ("nervure_d3", "nervure"),
     5: ("nervure_d7", "nervure"), 6: ("nervure_d6", "nervure"), 7: ("nervure_d5", "nervure"),
     8: ("nervure_d4", "nervure"),
@@ -50,7 +51,7 @@ BLOCS = {
     22: ("gouverne", "imprime"),
     23: ("cle", "imprime"),
     24: ("longeron_d", "achete"), 25: ("longeron_g", "achete"),
-    26: ("module", "electronique"),
+    26: ("carte", "electronique"),
     27: ("servo", "electronique"),
     28: ("batterie", "electronique"),
     29: ("gouverne", "imprime"),            # axes de la gouverne, rangés avec elle
@@ -59,7 +60,7 @@ BLOCS = {
 # Décalage de chaque pièce dans la vue éclatée, en mm, repère CAO (x vers l'arrière,
 # y vers la droite, z en haut). La droite est y > 0.
 ECLATE = {
-    "corps_central": (0, 0, -90), "carte": (0, 0, 150), "module": (-60, 0, 110),
+    "corps_central": (0, 0, -90), "coque": (0, 0, 150), "carte": (-60, 0, 110),
     "batterie": (0, 0, 70), "servo": (20, 0, 190), "gouverne": (140, 0, -40),
     "cle": (0, 0, 230),
 }
@@ -209,6 +210,7 @@ def ecrire_glb(pieces, chemin):
 
 def film(cote):
     """Triangles du film (extrados et intrados) d'une demi-aile, repère CAO."""
+    os.environ["AILE"] = "v1"
     sys.path.insert(0, str(PROJET))
     from geometrie import corde, x_ba, z_d
     profil = np.loadtxt(PROJET / "LA2573A.dat", skiprows=1)

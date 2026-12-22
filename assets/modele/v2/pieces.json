@@ -1,16 +1,48 @@
 {
- "ba_d": {
-  "categorie": "imprime",
+ "axe_d": {
+  "categorie": "filament",
   "eclate": [
    60.0,
+   60.0,
+   70.0
+  ]
+ },
+ "axe_g": {
+  "categorie": "filament",
+  "eclate": [
+   -60.0,
+   60.0,
+   70.0
+  ]
+ },
+ "ba_d1": {
+  "categorie": "imprime",
+  "eclate": [
+   50.0,
    0.0,
    -150.0
   ]
  },
- "ba_g": {
+ "ba_d2": {
   "categorie": "imprime",
   "eclate": [
-   -60.0,
+   110.0,
+   0.0,
+   -150.0
+  ]
+ },
+ "ba_g1": {
+  "categorie": "imprime",
+  "eclate": [
+   -50.0,
+   0.0,
+   -150.0
+  ]
+ },
+ "ba_g2": {
+  "categorie": "imprime",
+  "eclate": [
+   -110.0,
    0.0,
    -150.0
   ]
@@ -19,48 +51,104 @@
   "categorie": "electronique",
   "eclate": [
    0.0,
-   70.0,
-   0.0
+   90.0,
+   -80.0
   ]
  },
- "bf_d": {
+ "bf_d1": {
   "categorie": "imprime",
   "eclate": [
-   60.0,
+   50.0,
    0.0,
    150.0
   ]
  },
- "bf_g": {
+ "bf_d2": {
   "categorie": "imprime",
   "eclate": [
-   -60.0,
+   110.0,
    0.0,
    150.0
+  ]
+ },
+ "bf_g1": {
+  "categorie": "imprime",
+  "eclate": [
+   -50.0,
+   0.0,
+   150.0
+  ]
+ },
+ "bf_g2": {
+  "categorie": "imprime",
+  "eclate": [
+   -110.0,
+   0.0,
+   150.0
+  ]
+ },
+ "bouchon": {
+  "categorie": "imprime",
+  "eclate": [
+   0.0,
+   110.0,
+   190.0
+  ]
+ },
+ "capot": {
+  "categorie": "imprime",
+  "eclate": [
+   0.0,
+   190.0,
+   -40.0
   ]
  },
  "carte": {
   "categorie": "electronique",
   "eclate": [
    0.0,
-   150.0,
-   0.0
+   250.0,
+   -20.0
+  ]
+ },
+ "clavette_d": {
+  "categorie": "imprime",
+  "eclate": [
+   45.0,
+   60.0,
+   120.0
+  ]
+ },
+ "clavette_g": {
+  "categorie": "imprime",
+  "eclate": [
+   -45.0,
+   60.0,
+   120.0
   ]
  },
  "cle": {
   "categorie": "imprime",
   "eclate": [
    0.0,
-   230.0,
+   130.0,
    0.0
   ]
  },
- "corps_central": {
+ "corps_arriere": {
   "categorie": "imprime",
   "eclate": [
    0.0,
-   -90.0,
-   0.0
+   -60.0,
+   190.0
+  ]
+ },
+ "corps_avant": {
+  "categorie": "imprime",
+  "eclate": [
+   0.0,
+   -110.0,
+   -60.0
   ]
  },
  "film_d": {
@@ -79,36 +167,36 @@
    0.0
   ]
  },
- "gouverne": {
+ "gouverne_d": {
   "categorie": "imprime",
   "eclate": [
+   130.0,
    0.0,
-   -40.0,
-   140.0
+   230.0
+  ]
+ },
+ "gouverne_g": {
+  "categorie": "imprime",
+  "eclate": [
+   -130.0,
+   0.0,
+   230.0
   ]
  },
  "longeron_d": {
   "categorie": "achete",
   "eclate": [
-   30.0,
-   140.0,
+   40.0,
+   120.0,
    0.0
   ]
  },
  "longeron_g": {
   "categorie": "achete",
   "eclate": [
-   -30.0,
-   140.0,
+   -40.0,
+   120.0,
    0.0
-  ]
- },
- "module": {
-  "categorie": "electronique",
-  "eclate": [
-   0.0,
-   110.0,
-   -60.0
   ]
  },
  "nervure_d1": {
@@ -223,19 +311,19 @@
    0.0
   ]
  },
- "piece_d": {
-  "categorie": "inconnue",
+ "rallonge_d": {
+  "categorie": "imprime",
   "eclate": [
-   60.0,
-   180.0,
+   150.0,
+   120.0,
    0.0
   ]
  },
- "piece_g": {
-  "categorie": "inconnue",
+ "rallonge_g": {
+  "categorie": "imprime",
   "eclate": [
-   -60.0,
-   180.0,
+   -150.0,
+   120.0,
    0.0
   ]
  },
@@ -259,8 +347,24 @@
   "categorie": "electronique",
   "eclate": [
    0.0,
+   210.0,
+   70.0
+  ]
+ },
+ "tenon_d": {
+  "categorie": "imprime",
+  "eclate": [
    190.0,
-   20.0
+   60.0,
+   -60.0
+  ]
+ },
+ "tenon_g": {
+  "categorie": "imprime",
+  "eclate": [
+   -190.0,
+   60.0,
+   -60.0
   ]
  }
 }
