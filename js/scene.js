@@ -4,6 +4,7 @@
 
 import * as THREE from "three";
 import { mouvementReduit, avis } from "./commun.js";
+import { version, surVersion } from "./version.js";
 import { chargerModele, materiau, libelle, famille } from "./modele.js";
 import { ouvrirFabrication } from "./fabrication.js";
 
@@ -37,6 +38,7 @@ async function listeDeSecours() {
   const liste = document.querySelector(".liste-pieces");
   try {
     const { pieces, fiches, meshes } = await chargerModele();
+    liste.replaceChildren();
     for (const nom of Object.keys(pieces).sort()) {
       const li = document.createElement("li");
       const bouton = document.createElement("button");
@@ -66,47 +68,59 @@ async function demarrer() {
   contre.position.set(-800, 200, -900);
   scene.add(contre);
 
-  let donnees;
-  try {
-    donnees = await chargerModele();
-  } catch (erreur) {
-    console.error(erreur);
-    renderer.dispose();
-    listeDeSecours();
-    return;
-  }
-  const { meshes, pieces, fiches } = donnees;
-
   // pivot : orientation de l'avion ; centre : ramène le centre de l'avion sur l'origine.
   const pivot = new THREE.Group();
   const centre = new THREE.Group();
   pivot.add(centre);
   scene.add(pivot);
 
-  const cliquables = [];
-  const films = [];
-  let rang = 0;
-  const noms = [...meshes.keys()].sort((a, b) => (pieces[a]?.eclate?.[1] ?? 0) - (pieces[b]?.eclate?.[1] ?? 0));
-  for (const nom of noms) {
-    const mesh = meshes.get(nom);
-    const info = pieces[nom] ?? { categorie: "imprime", eclate: [0, 0, 0] };
-    mesh.material = materiau(nom, info.categorie);
-    mesh.userData = {
-      nom,
-      direction: new THREE.Vector3(...info.eclate),
-      // Les pièces partent l'une après l'autre : le décalage dépend de leur rang.
-      retard: (rang++ / noms.length) * 0.35,
-    };
-    centre.add(mesh);
-    if (info.categorie === "film") {
-      films.push(mesh);
-    } else {
-      cliquables.push(mesh);
+  let cliquables = [];
+  let films = [];
+  let fiches = {};
+  let rayon = 1;
+
+  // Met en place l'avion de la version choisie ; l'autre reste en mémoire pour y revenir vite.
+  async function installer() {
+    const demandee = version();
+    const { meshes, pieces, fiches: nouvelles } = await chargerModele(demandee);
+    if (demandee !== version()) {
+      return; // l'utilisateur a déjà rechangé d'avis
     }
+    surligner(null);
+    centre.clear();
+    centre.position.set(0, 0, 0);
+    cliquables = [];
+    films = [];
+    fiches = nouvelles;
+    let rang = 0;
+    const noms = [...meshes.keys()].sort((a, b) => (pieces[a]?.eclate?.[1] ?? 0) - (pieces[b]?.eclate?.[1] ?? 0));
+    for (const nom of noms) {
+      const mesh = meshes.get(nom);
+      const info = pieces[nom] ?? { categorie: "imprime", eclate: [0, 0, 0] };
+      mesh.position.set(0, 0, 0);
+      mesh.material = materiau(nom, info.categorie);
+      mesh.userData = {
+        nom,
+        direction: new THREE.Vector3(...info.eclate),
+        // Les pièces partent l'une après l'autre : le décalage dépend de leur rang.
+        retard: (rang++ / noms.length) * 0.35,
+      };
+      centre.add(mesh);
+      if (info.categorie === "film") {
+        films.push(mesh);
+      } else {
+        cliquables.push(mesh);
+      }
+    }
+    // Mesuré hors du pivot, qui tourne.
+    const boite = new THREE.Box3();
+    for (const mesh of meshes.values()) {
+      mesh.geometry.computeBoundingBox();
+      boite.union(mesh.geometry.boundingBox);
+    }
+    centre.position.copy(boite.getCenter(new THREE.Vector3())).negate();
+    rayon = boite.getSize(new THREE.Vector3()).length() / 2;
   }
-  const boite = new THREE.Box3().setFromObject(centre);
-  centre.position.copy(boite.getCenter(new THREE.Vector3())).negate();
-  const rayon = boite.getSize(new THREE.Vector3()).length() / 2;
 
   // Orientation de départ : vue de trois quarts avant, un peu du dessus.
   // Le nez de l'avion pointe vers -z, à l'opposé de la caméra : Math.PI le tourne vers elle.
@@ -201,12 +215,25 @@ async function demarrer() {
     etiquette.classList.toggle("visible", !!mesh);
     if (mesh) {
       mesh.material.emissive.setHex(0xff7a3d).multiplyScalar(0.35);
-      const procede = { laser: "Découpe laser", impression: "Impression 3D" }[fiches[famille(mesh.userData.nom)]?.procede] ?? "Du commerce";
+      const procede = { laser: "Découpe laser", impression: "Impression 3D", manuel: "À la main" }[fiches[famille(mesh.userData.nom)]?.procede] ?? "Du commerce";
       etiquette.innerHTML = "";
       etiquette.append(libelle(mesh.userData.nom, fiches));
       etiquette.append(Object.assign(document.createElement("small"), { textContent: procede }));
     }
   }
+
+  try {
+    await installer();
+  } catch (erreur) {
+    console.error(erreur);
+    renderer.dispose();
+    listeDeSecours();
+    return;
+  }
+  surVersion(() => installer().catch((erreur) => {
+    console.error(erreur);
+    avis("Cette version de l'avion n'a pas pu être chargée.");
+  }));
 
   // --- Boucle ---
   let instant = performance.now();
@@ -241,10 +268,10 @@ async function demarrer() {
     }
 
     // La caméra recule pour garder les pièces éclatées dans le champ.
-    // Éclaté, l'avion descend un peu pour laisser la place au texte en haut à gauche.
+    // Entier, l'avion est remonté au-dessus du titre ; éclaté, il descend sous le texte.
     const distance = rayon * (2.5 + 1.5 * eclatement) / Math.min(camera.aspect, 1.3) * 1.3;
     camera.position.set(0, rayon * 0.1, distance);
-    camera.lookAt(0, rayon * 0.28 * eclatement, 0);
+    camera.lookAt(0, rayon * (0.28 * eclatement - 0.2 * (1 - eclatement)), 0);
 
     texteHeros.classList.toggle("cache", p > 0.06);
     texteEclate.classList.toggle("cache", eclatement < 0.97);
@@ -264,6 +291,7 @@ async function demarrer() {
 
 if (mouvementReduit || !webglDisponible()) {
   listeDeSecours();
+  surVersion(listeDeSecours);
 } else {
   demarrer();
 }

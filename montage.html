@@ -37,11 +37,17 @@
 
     <section class="bloc">
       <div class="conteneur">
-        <ul class="chiffres">
+        <ul class="chiffres pour-v1">
           <li><span class="chiffre" data-compteur="1000">1000<small>mm</small></span><span class="doux">d'envergure</span></li>
-          <li><span class="chiffre" data-compteur="544">544<small>g</small></span><span class="doux">en ordre de vol</span></li>
+          <li><span class="chiffre" data-compteur="476">476<small>g</small></span><span class="doux">en ordre de vol, somme des masses des pièces</span></li>
           <li><span class="chiffre" data-compteur="14">14</span><span class="doux">nervures découpées au laser</span></li>
           <li><span class="chiffre" data-compteur="10">10<small>°</small></span><span class="doux">de flèche au bord d'attaque</span></li>
+        </ul>
+        <ul class="chiffres pour-v2">
+          <li><span class="chiffre" data-compteur="1036">1036<small>mm</small></span><span class="doux">d'envergure</span></li>
+          <li><span class="chiffre" data-compteur="566">566<small>g</small></span><span class="doux">en ordre de vol, estimation avant pesée</span></li>
+          <li><span class="chiffre" data-compteur="14">14</span><span class="doux">nervures découpées au laser</span></li>
+          <li><span class="chiffre" data-compteur="25">25<small>°</small></span><span class="doux">de flèche au bord d'attaque</span></li>
         </ul>
       </div>
     </section>
@@ -71,7 +77,7 @@
           <article class="carte" style="--c:#9aa3b2">
             <p class="capitales surtitre">Impression 3D (dépôt de fil)</p>
             <h3>Pour les formes en volume</h3>
-            <p>La buse dépose un fil de plastique fondu couche par couche. Le PLA-Aero mousse en sortant de la buse : à débit réduit, il remplit le même volume avec beaucoup moins de matière.</p>
+            <p>La buse dépose un fil de plastique fondu couche par couche. <span class="pour-v1">Le PLA-Aero mousse en sortant de la buse : à débit réduit, il remplit le même volume avec beaucoup moins de matière.</span><span class="pour-v2">La V2 est prévue en ASA, plus léger que le PLA à volume égal et plus tenace.</span></p>
             <ul>
               <li>Formes libres : nez du profil, winglets, nacelle</li>
               <li>Logements aux cotes des composants, sans ajustage</li>
@@ -98,11 +104,17 @@
     <section class="bloc bloc-sombre">
       <div class="conteneur">
         <h2>Réglages d'impression</h2>
-        <ul class="chiffres">
+        <ul class="chiffres pour-v1">
           <li><span class="chiffre" data-compteur="220">220<small>°C</small></span><span class="doux">à la buse, pour faire mousser le PLA-Aero</span></li>
           <li><span class="chiffre" data-compteur="0.6">0,6</span><span class="doux">facteur de débit : le moussage compense</span></li>
           <li><span class="chiffre" data-compteur="3">3</span><span class="doux">parois</span></li>
           <li><span class="chiffre" data-compteur="15">15<small>%</small></span><span class="doux">de remplissage gyroïde (0 % pour le bord d'attaque)</span></li>
+        </ul>
+        <ul class="chiffres pour-v2">
+          <li><span class="chiffre" data-compteur="1">1</span><span class="doux">paroi pour les pièces d'aile, 2 pour le corps, 3 pour la clé</span></li>
+          <li><span class="chiffre" data-compteur="10">10<small>%</small></span><span class="doux">de remplissage gyroïde en général, 5 % dans les gouvernes</span></li>
+          <li><span class="chiffre" data-compteur="100">100<small>%</small></span><span class="doux">pour la clé, les rallonges, les tenons et les clavettes, qui portent les efforts</span></li>
+          <li><span class="chiffre" data-compteur="1.75">1,75<small>mm</small></span><span class="doux">le filament sert aussi d'axe et de goupille</span></li>
         </ul>
       </div>
     </section>
@@ -110,14 +122,24 @@
     <section class="bloc">
       <div class="conteneur">
         <h2>Ordre de montage</h2>
-        <p class="a-completer">[À CONFIRMER : ordre réellement suivi par l'équipe]</p>
-        <ol class="etapes">
+        <p class="a-completer pour-v1">[À CONFIRMER : ordre réellement suivi par l'équipe]</p>
+        <ol class="etapes pour-v1">
           <li><h3>Nervures sur le longeron</h3><p>Les nervures sont enfilées sur le tube carbone ; le trou carré fixe leur angle.</p></li>
           <li><h3>Clé centrale</h3><p>Les deux longerons sont réunis par la clé, à l'angle de la flèche et du dièdre.</p></li>
           <li><h3>Bords d'attaque et de fuite</h3><p>Les coffrages imprimés sont collés devant et derrière les nervures.</p></li>
           <li><h3>Saumons et nacelle</h3><p>Winglets en bout d'aile, nacelle au centre avec la gouverne.</p></li>
           <li><h3>Entoilage</h3><p>Le film thermorétractable ferme l'aile entre les bords d'attaque et de fuite.</p></li>
           <li><h3>Électronique et centrage</h3><p>Carte, servo et batterie dans la nacelle ; la batterie règle le centre de gravité.</p></li>
+        </ol>
+        <ol class="etapes pour-v2">
+          <li><h3>Éprouvette</h3><p>Une petite pièce d'essai vérifie les jeux : filament dans ses trous, tube, nervure et tenon dans leurs logements.</p></li>
+          <li><h3>Corps et clé en V</h3><p>La clé entre par la baie, se tourne puis s'avance. Deux clavettes alignent les moitiés du corps.</p></li>
+          <li><h3>Longerons</h3><p>Les tubes de la V1, prolongés par les rallonges, passent par les flancs du corps et se collent dans les manchons de la clé.</p></li>
+          <li><h3>Nervures, bords d'attaque et de fuite</h3><p>Les nervures s'enfilent dans l'ordre de leurs numéros, puis les bords se collent devant et derrière.</p></li>
+          <li><h3>Gouvernes</h3><p>Le filament qui sert d'axe s'enfile par le bout de l'aile. La gouverne doit retomber toute seule.</p></li>
+          <li><h3>Saumons</h3><p>Le tenon se colle dans le bord d'attaque, puis le saumon glisse le long du tube.</p></li>
+          <li><h3>Commande et entoilage</h3><p>La gaine traverse les quatre premières nervures jusqu'à la gouverne, puis le film ferme l'aile.</p></li>
+          <li><h3>Centrage</h3><p>L'avion est pesé et son centre de gravité mesuré. La batterie se déplace jusqu'à la bonne marge.</p></li>
         </ol>
       </div>
     </section>
@@ -126,7 +148,8 @@
   <footer class="pied">
     <div class="conteneur">
       <span>Aircraft Design &amp; Rapid Prototyping · IPSA</span>
-      <span>Modèle issu de la CAO CATIA de l'équipe</span>
+      <span class="pour-v1">Modèle issu de la CAO CATIA de l'équipe</span>
+      <span class="pour-v2">Modèle issu des fichiers d'impression et de découpe de la V2</span>
     </div>
   </footer>
 

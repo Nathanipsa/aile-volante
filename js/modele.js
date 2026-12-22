@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 import { chargerJSON } from "./commun.js";
+import { version } from "./version.js";
 
 const ANGLE_ARETE = THREE.MathUtils.degToRad(35); // au-delà, l'arête reste vive
 
@@ -16,14 +17,14 @@ export const COULEURS = {
   carte: 0x2f7d5a,
   batterie: 0x3159a8,
   servo: 0x2a2d33,
-  module: 0x4a5262,
   piece: 0x8a8f99,
   film: 0xa9c8ff,
+  filament: 0xff7a3d,
 };
 
 // Famille de la pièce = clé de sa fiche dans donnees/pieces.json.
 export function famille(nom) {
-  if (nom === "corps_central") {
+  if (nom.startsWith("corps_")) {
     return nom;
   }
   return nom.replace(/\d+$/, "").split("_")[0];
@@ -36,11 +37,14 @@ export function libelle(nom, fiches) {
   const rang = nom.match(/(\d+)$/);
   if (famille(nom) === "nervure" && rang) {
     titre = "Nervure " + rang[1];
-  } else if (["Nervures", "Longerons"].includes(titre)) {
+  } else if (["Nervures", "Longerons", "Clavettes"].includes(titre)) {
     titre = titre.slice(0, -1);
   }
+  if (["ba", "bf"].includes(famille(nom)) && rang) {
+    titre += ", tronçon " + rang[1];
+  }
   if (cote) {
-    titre += cote[1] === "d" ? " droite" : " gauche";
+    titre += cote[1] === "d" ? " (côté droit)" : " (côté gauche)";
   }
   return titre;
 }
@@ -63,14 +67,14 @@ export function materiau(nom, categorie) {
   });
 }
 
-let promesse = null;
+const promesses = {};
 
-export function chargerModele() {
-  promesse ??= Promise.all([
-    new GLTFLoader().loadAsync("assets/modele/avion.glb"),
-    chargerJSON("assets/modele/pieces.json"),
-    chargerJSON("assets/modele/trajectoires.json"),
-    chargerJSON("donnees/pieces.json"),
+export function chargerModele(v = version()) {
+  promesses[v] ??= Promise.all([
+    new GLTFLoader().loadAsync(`assets/modele/${v}/avion.glb`),
+    chargerJSON(`assets/modele/${v}/pieces.json`),
+    chargerJSON(`assets/modele/${v}/trajectoires.json`),
+    chargerJSON(`donnees/${v}/pieces.json`),
   ]).then(([gltf, pieces, trajectoires, fiches]) => {
     const meshes = new Map();
     gltf.scene.traverse((objet) => {
@@ -82,5 +86,5 @@ export function chargerModele() {
     });
     return { meshes, pieces, trajectoires, fiches };
   });
-  return promesse;
+  return promesses[v];
 }

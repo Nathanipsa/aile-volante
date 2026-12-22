@@ -1,5 +1,6 @@
 // Page Essais en vol : une carte par vol de donnees/vols.json, avec sa vidéo et son RETEX.
 
+import { version, surVersion } from "./version.js";
 import { chargerJSON, texte, video, revelerAuDefilement, avis } from "./commun.js";
 
 const STATUTS = { prevu: "Prévu", reussi: "Réussi", echec: "Échec", partiel: "Partiel" };
@@ -15,9 +16,14 @@ function element(balise, classe, contenu) {
   return e;
 }
 
-try {
-  const { vols } = await chargerJSON("donnees/vols.json");
+async function afficher() {
+  const v = version();
+  const { vols } = await chargerJSON(`donnees/${v}/vols.json`);
+  if (v !== version()) {
+    return;
+  }
   const conteneur = document.querySelector("#vols");
+  conteneur.replaceChildren();
   vols.forEach((vol, i) => {
     const carte = element("article", "vol");
     const lecteur = element("div");
@@ -52,7 +58,12 @@ try {
     conteneur.append(carte);
   });
   revelerAuDefilement();
-} catch (erreur) {
+}
+
+function signaler(erreur) {
   console.error(erreur);
   avis("Les données n'ont pas pu être chargées. Le site doit être servi par un serveur web (voir le README).");
 }
+
+surVersion(() => afficher().catch(signaler));
+afficher().catch(signaler);

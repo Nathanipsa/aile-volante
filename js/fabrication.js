@@ -299,8 +299,12 @@ function animerLaser(canvas, contours) {
 
 // Rotation qui amène l'axe d'impression (repère de la CAO) à la verticale de three.js.
 // La CAO (x arrière, y droite, z haut) est passée en three.js par (x, y, z) → (y, z, x).
-function rotationImpression(axe) {
+function rotationImpression({ axe, haut } = {}) {
   const m = new THREE.Matrix4();
+  if (haut) { // V2 : direction du haut à l'impression, déjà en repère three.js
+    const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(...haut), new THREE.Vector3(0, 1, 0));
+    return m.makeRotationFromQuaternion(q);
+  }
   if (axe === "y") {
     return m.makeRotationZ(Math.PI / 2);   // three x → haut
   }
@@ -326,8 +330,9 @@ function animer3D(canvas, nom, mesh, categorie, trajet, procede) {
   // Pièce posée : axe d'impression vers le haut, centrée, le bas sur le plateau.
   const geometrie = mesh.geometry;
   geometrie.computeBoundingBox();
-  const rotation = rotationImpression(trajet?.axe ?? "z");
-  const boite = geometrie.boundingBox.clone().applyMatrix4(rotation);
+  const rotation = rotationImpression(trajet ?? undefined);
+  // Boîte exacte des sommets tournés : celle de la boîte tournée laisserait la pièce en l'air.
+  const boite = new THREE.Box3().setFromBufferAttribute(geometrie.getAttribute("position").clone().applyMatrix4(rotation));
   const centre = boite.getCenter(new THREE.Vector3());
   const pose = new THREE.Matrix4().makeTranslation(-centre.x, -boite.min.y, -centre.z).multiply(rotation);
   const taille = boite.getSize(new THREE.Vector3());

@@ -105,6 +105,19 @@ a { color: inherit; }
   .menu.ouvert { display: flex; }
 }
 
+/* Version affichée : version.js pose data-version sur <html> ; sans JavaScript, la V2. */
+html[data-version="v1"] .pour-v2, html:not([data-version="v1"]) .pour-v1 { display: none; }
+.choix-version {
+  position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 55; display: flex;
+  background: rgba(13, 19, 32, .92); border: 1px solid rgba(255, 255, 255, .35);
+}
+.choix-version button {
+  min-width: 4rem; padding: .7rem 1.1rem; border: 0; background: none; color: var(--blanc);
+  font: inherit; font-weight: 600; letter-spacing: .1em; cursor: pointer; transition: background .25s, color .25s;
+}
+.choix-version button:hover { color: var(--accent); }
+.choix-version button[aria-pressed="true"] { background: var(--accent); color: var(--nuit); }
+
 /* Boutons */
 .bouton {
   display: inline-block; padding: .9rem 1.5rem; border: 1px solid currentColor; background: none; color: inherit;
@@ -126,7 +139,10 @@ a { color: inherit; }
 
 .scene-texte { position: absolute; pointer-events: none; transition: opacity .5s, transform .5s var(--courbe); }
 .scene-texte.cache { opacity: 0; transform: translateY(1.2rem); }
-.scene-heros { left: 0; right: 0; bottom: 12vh; text-align: center; }
+.scene-heros { left: 0; right: 0; bottom: 9vh; text-align: center; }
+@media (max-width: 760px) { .scene-heros { bottom: 13vh; } }
+.scene-heros h1 { margin-bottom: .4rem; }
+.scene-heros h2 { font-size: clamp(1.1rem, 2vw, 1.6rem); margin-bottom: .8rem; }
 .scene-heros p { max-width: 36rem; margin: 0 auto; color: var(--texte-sur-nuit); }
 .scene-eclate { left: max(1.5rem, calc((100vw - var(--largeur)) / 2 + 1.5rem)); top: calc(var(--hauteur-entete) + 2rem); max-width: 24rem; }
 .scene-eclate p { color: var(--texte-sur-nuit); margin: 0; }
@@ -228,7 +244,7 @@ table.procedes { width: 100%; border-collapse: collapse; background: var(--blanc
 .retex h4 { margin: 0; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--texte-doux); }
 .retex p { margin: .2rem 0 0; }
 
-.pied { background: var(--nuit); color: var(--texte-sur-nuit); padding: 2.5rem 0; font-size: .9rem; }
+.pied { background: var(--nuit); color: var(--texte-sur-nuit); padding: 2.5rem 0 6rem; font-size: .9rem; }
 .pied .conteneur { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
 
 .avis { position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); z-index: 70; background: var(--blanc); color: var(--nuit); padding: .9rem 1.3rem; box-shadow: 0 8px 30px rgba(0, 0, 0, .25); max-width: 90vw; }

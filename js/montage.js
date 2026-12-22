@@ -1,15 +1,20 @@
 // Page Montage : vidéo du timelapse et tableau « quelle pièce, quel procédé »,
 // remplis depuis donnees/site.json et donnees/pieces.json.
 
+import { version, surVersion } from "./version.js";
 import { chargerJSON, texte, video, revelerAuDefilement, avis } from "./commun.js";
 
 const COULEURS = { laser: "#b98a4a", impression: "#5d6b80", achete: "#2b3240", manuel: "#3b6fb0" };
 const PROCEDES = { laser: "Découpe laser", impression: "Impression 3D", achete: "Du commerce", manuel: "À la main" };
 const ORDRE = ["laser", "impression", "manuel", "achete"];
 
-try {
-  const [site, fiches] = await Promise.all([chargerJSON("donnees/site.json"), chargerJSON("donnees/pieces.json")]);
-  video(document.querySelector("#timelapse"), site.timelapse_youtube, "Timelapse du montage");
+async function afficher() {
+  const v = version();
+  const [site, fiches] = await Promise.all([chargerJSON("donnees/site.json"), chargerJSON(`donnees/${v}/pieces.json`)]);
+  if (v !== version()) {
+    return;
+  }
+  video(document.querySelector("#timelapse"), site.timelapse_youtube[v], "Timelapse du montage de la " + v.toUpperCase());
 
   const lignes = Object.entries(fiches)
     .filter(([cle]) => !cle.startsWith("_"))
@@ -26,7 +31,12 @@ try {
     return tr;
   }));
   revelerAuDefilement();
-} catch (erreur) {
+}
+
+function signaler(erreur) {
   console.error(erreur);
   avis("Les données n'ont pas pu être chargées. Le site doit être servi par un serveur web (voir le README).");
 }
+
+surVersion(() => afficher().catch(signaler));
+afficher().catch(signaler);
