@@ -1,0 +1,243 @@
+{
+  "_aide": "Une fiche par famille de pièces ; les pièces gauche et droite partagent la fiche. Les champs marqués [À COMPLÉTER] s'affichent en évidence sur le site.",
+  "nervure": {
+    "titre": "Nervures",
+    "nombre": "14 (7 par demi-aile)",
+    "procede": "laser",
+    "materiau": "[À CONFIRMER : balsa ou contreplaqué] de 2 mm",
+    "masse": "[À COMPLÉTER]",
+    "reglages": [
+      "Plaque de 2 mm",
+      "7 dessins, découpés chacun deux fois",
+      "Numéro de la nervure gravé au laser",
+      "[À COMPLÉTER : puissance, vitesse]"
+    ],
+    "pourquoi": "Comme sur la V1 : une pièce plate, au contour exact, découpée en quelques secondes. L'aile est vrillée, donc les sept nervures sont toutes différentes. Un trou supplémentaire laisse passer la commande des gouvernes."
+  },
+  "ba": {
+    "titre": "Bord d'attaque",
+    "nombre": "4 (deux tronçons par demi-aile)",
+    "procede": "impression",
+    "materiau": "ASA",
+    "masse": "51 g par demi-aile (estimée par le slicer)",
+    "reglages": [
+      "1 paroi",
+      "Remplissage gyroïde 10 %",
+      "Supports arborescents",
+      "Environ 1 h par tronçon"
+    ],
+    "pourquoi": "Le bord d'attaque porte le nez du profil, la zone qui compte le plus pour l'aérodynamique. Il suit maintenant 25° de flèche et 3° de vrillage : une forme gauche, que l'impression donne sans outillage."
+  },
+  "bf": {
+    "titre": "Bord de fuite",
+    "nombre": "4 (deux tronçons par demi-aile)",
+    "procede": "impression",
+    "materiau": "ASA",
+    "masse": "21 g par demi-aile (estimée par le slicer)",
+    "reglages": [
+      "1 paroi",
+      "Remplissage en grille 15 %",
+      "Imprimé debout, avec une bordure",
+      "Environ 50 min par tronçon"
+    ],
+    "pourquoi": "Il ferme l'arrière du profil et porte la patte qui tient la gaine de commande. Il s'arrête là où commencent les gouvernes."
+  },
+  "gouverne": {
+    "titre": "Gouvernes",
+    "nombre": "2 (une par demi-aile)",
+    "procede": "impression",
+    "materiau": "ASA",
+    "masse": "10 g chacune (estimée par le slicer)",
+    "reglages": [
+      "1 paroi",
+      "Remplissage gyroïde 5 %",
+      "Imprimées debout, avec une bordure",
+      "25 % de la corde, sur le tiers extérieur de l'aile",
+      "48 min par gouverne"
+    ],
+    "pourquoi": "La gouverne centrale de la V1 était trop près du centre de gravité pour être efficace. En bout d'aile en flèche, elles sont loin derrière : environ dix fois plus d'effet sur le tangage d'après le calcul. Elles sont reliées au même servo et braquent ensemble."
+  },
+  "saumon": {
+    "titre": "Saumon et winglet",
+    "nombre": "2",
+    "procede": "impression",
+    "materiau": "ASA",
+    "masse": "28 g par côté (estimée par le slicer)",
+    "reglages": [
+      "1 paroi",
+      "Remplissage gyroïde 10 %",
+      "Posé sur sa face plane, côté aile",
+      "2 h 42 par côté"
+    ],
+    "pourquoi": "Les winglets servent de dérives. Ils sont plus grands que ceux de la V1, avec la même inclinaison des bords. La face d'appui est plane pour bien tenir au plateau : le tenon qui les fixe est donc une pièce à part."
+  },
+  "tenon": {
+    "titre": "Tenon de saumon",
+    "nombre": "2",
+    "procede": "impression",
+    "materiau": "ASA",
+    "masse": "0,6 g (estimée par le slicer)",
+    "reglages": [
+      "2 parois",
+      "Remplissage 100 %",
+      "12 min d'impression"
+    ],
+    "pourquoi": "Collé à moitié dans le bord d'attaque et à moitié dans le saumon, il empêche le saumon de tourner autour du tube."
+  },
+  "corps_avant": {
+    "titre": "Corps avant",
+    "nombre": "1",
+    "procede": "impression",
+    "materiau": "ASA",
+    "masse": "83 g (estimée par le slicer)",
+    "reglages": [
+      "2 parois",
+      "Remplissage gyroïde 10 %",
+      "Crochet presque plein, grâce à des fentes internes que le slicer entoure de parois",
+      "4 h 30 d'impression"
+    ],
+    "pourquoi": "La forme vient de la V1 : l'électronique y logeait déjà. Le crochet a changé. Sa face arrière est droite, sans creux, pour que l'élastique ne puisse plus s'y prendre comme au premier vol."
+  },
+  "corps_arriere": {
+    "titre": "Corps arrière",
+    "nombre": "1",
+    "procede": "impression",
+    "materiau": "ASA",
+    "masse": "32 g (estimée par le slicer)",
+    "reglages": [
+      "2 parois",
+      "Remplissage gyroïde 10 %",
+      "2 h d'impression"
+    ],
+    "pourquoi": "Il prolonge le corps de la V1 jusqu'au nouveau bord de fuite et remplace l'ancienne gouverne centrale."
+  },
+  "capot": {
+    "titre": "Capot",
+    "nombre": "1",
+    "procede": "impression",
+    "materiau": "ASA",
+    "masse": "16 g (estimée par le slicer)",
+    "reglages": [
+      "2 parois",
+      "Remplissage gyroïde 10 %",
+      "2 h 26 d'impression"
+    ],
+    "pourquoi": "Il ferme la baie de l'électronique et reste démontable pour déplacer la batterie. Du ruban adhésif le tient en vol."
+  },
+  "bouchon": {
+    "titre": "Bouchon",
+    "nombre": "1",
+    "procede": "impression",
+    "materiau": "ASA",
+    "masse": "1,4 g (estimée par le slicer)",
+    "reglages": [
+      "2 parois",
+      "Remplissage gyroïde 10 %",
+      "22 min d'impression"
+    ],
+    "pourquoi": "Il ferme le trou par où sortait la commande de la V1. Il reste amovible : si la nouvelle commande pose problème, le trou peut resservir."
+  },
+  "cle": {
+    "titre": "Clé en V",
+    "nombre": "1",
+    "procede": "impression",
+    "materiau": "ASA",
+    "masse": "19 g (estimée par le slicer)",
+    "reglages": [
+      "3 parois",
+      "Remplissage 100 %",
+      "Supports normaux",
+      "40 min d'impression"
+    ],
+    "pourquoi": "Elle réunit les deux longerons avec l'angle de flèche et le dièdre. Ses manchons entourent les tubes sur 15 mm. C'est la pièce la plus chargée en vol, d'où le remplissage plein."
+  },
+  "clavette": {
+    "titre": "Clavettes",
+    "nombre": "2",
+    "procede": "impression",
+    "materiau": "ASA",
+    "masse": "1,1 g chacune (estimée par le slicer)",
+    "reglages": [
+      "2 parois",
+      "Remplissage 100 %",
+      "15 min d'impression"
+    ],
+    "pourquoi": "Elles alignent les deux moitiés du corps pendant le collage."
+  },
+  "rallonge": {
+    "titre": "Rallonge de longeron",
+    "nombre": "2",
+    "procede": "impression",
+    "materiau": "ASA",
+    "masse": "5,9 g chacune (estimée par le slicer)",
+    "reglages": [
+      "2 parois",
+      "Remplissage 100 %",
+      "20 min d'impression"
+    ],
+    "pourquoi": "Les tubes de la V1 sont réutilisés, mais avec plus de flèche ils n'atteignent plus le bout de l'aile. Le règlement ne permet pas d'ajouter du carbone : la rallonge est donc imprimée."
+  },
+  "longeron": {
+    "titre": "Longerons",
+    "nombre": "2",
+    "procede": "achete",
+    "materiau": "Tube carré en carbone 10 × 10 mm",
+    "masse": "54 g pour les deux",
+    "reglages": [
+      "Les deux tubes de la V1, longs de 491 mm"
+    ],
+    "pourquoi": "Ils sont sortis intacts des vols de la V1. Ce sont les seules pièces en carbone de l'avion."
+  },
+  "axe": {
+    "titre": "Axe de gouverne",
+    "nombre": "2",
+    "procede": "manuel",
+    "materiau": "Filament d'impression de 1,75 mm",
+    "masse": "[À COMPLÉTER]",
+    "reglages": [
+      "Redressé à la chaleur, environ 208 mm par côté",
+      "Collé dans l'aile, libre dans la gouverne"
+    ],
+    "pourquoi": "Un simple bout de filament sert de charnière. Les goupilles d'assemblage sont faites de la même façon, sans ajouter de carbone ni de métal."
+  },
+  "carte": {
+    "titre": "Carte électronique",
+    "nombre": "1",
+    "procede": "achete",
+    "materiau": "[À COMPLÉTER : carte et centrale inertielle]",
+    "masse": "30 g",
+    "reglages": [],
+    "pourquoi": "Elle détecte le lancement à la catapulte et fait tourner le pilote automatique en tangage."
+  },
+  "servo": {
+    "titre": "Servomoteur",
+    "nombre": "1",
+    "procede": "achete",
+    "materiau": "[À COMPLÉTER : référence]",
+    "masse": "16 g",
+    "reglages": [
+      "Environ 20 × 20 × 5 mm"
+    ],
+    "pourquoi": "Un seul servo, comme le demande le règlement : il braque les deux gouvernes ensemble, sur ordre du pilote automatique."
+  },
+  "batterie": {
+    "titre": "Batterie",
+    "nombre": "1",
+    "procede": "achete",
+    "materiau": "[À COMPLÉTER : référence]",
+    "masse": "52 g",
+    "reglages": [],
+    "pourquoi": "C'est l'élément le plus lourd qu'on puisse déplacer : elle règle le centrage. Sur la V2 elle est à l'avant de la baie, pour garder une bonne marge de stabilité."
+  },
+  "film": {
+    "titre": "Film thermorétractable",
+    "nombre": "2 (extrados et intrados de chaque demi-aile)",
+    "procede": "manuel",
+    "materiau": "[À COMPLÉTER : référence du film]",
+    "masse": "[À COMPLÉTER]",
+    "reglages": [
+      "Tendu au fer puis rétracté au pistolet à air chaud"
+    ],
+    "pourquoi": "Entre le bord d'attaque et le bord de fuite, l'aile n'est faite que de nervures : le film ferme la surface pour quelques grammes. Il est reconstruit ici d'après le profil."
+  }
+}

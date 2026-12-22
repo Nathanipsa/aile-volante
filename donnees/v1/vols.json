@@ -1,0 +1,50 @@
+{
+  "_aide": "Un objet par vol, du plus ancien au plus récent. statut : prevu, reussi, echec ou partiel. youtube : identifiant de la vidéo (vide si aucune).",
+  "vols": [
+    {
+      "titre": "Premier lancer à la catapulte",
+      "date": "16 décembre 2026",
+      "statut": "echec",
+      "lieu": "[À COMPLÉTER]",
+      "conditions": "[À COMPLÉTER]",
+      "configuration": "Centre de gravité à 68 mm du bord d'attaque (mesuré), gouverne fixe à 5° à cabrer, sans pilote automatique",
+      "youtube": "",
+      "objectif": "Premier vol de l'avion, lancé à la catapulte.",
+      "retex": {
+        "constat": "L'avion part, puis l'élastique se prend dans la gouverne et dans le crochet et le ramène au sol. La gouverne est cassée.",
+        "cause": "La forme du crochet laissait un creux où l'élastique pouvait se prendre, et la gouverne centrale était juste sur son passage.",
+        "correction": "Sur la V2, le crochet a une face arrière droite et les gouvernes sont en bout d'aile, loin de l'élastique."
+      }
+    },
+    {
+      "titre": "Lancer à la main",
+      "date": "16 décembre 2026",
+      "statut": "partiel",
+      "lieu": "[À COMPLÉTER]",
+      "conditions": "[À COMPLÉTER]",
+      "configuration": "Centre de gravité à 68 mm du bord d'attaque (mesuré), gouverne fixe à 5° à cabrer, sans pilote automatique",
+      "youtube": "",
+      "objectif": "Savoir si le problème venait de l'élastique ou de l'avion lui-même.",
+      "retex": {
+        "constat": "L'avion monte, perd sa vitesse, puis décroche.",
+        "cause": "Sans élastique, le décrochage reste : c'est l'équilibre de l'avion. Il est plus cabreur que le calcul, donc sa marge de stabilité est sans doute plus faible que les 4,6 % prévus.",
+        "correction": "Viser 8 à 10 % de marge sur la V2, et mesurer le centre de gravité après chaque changement de montage."
+      }
+    },
+    {
+      "titre": "Second lancer à la main",
+      "date": "16 décembre 2026",
+      "statut": "partiel",
+      "lieu": "[À COMPLÉTER]",
+      "conditions": "[À COMPLÉTER]",
+      "configuration": "Centre de gravité à 68 mm du bord d'attaque (mesuré), gouverne fixe à 5° à cabrer, sans pilote automatique",
+      "youtube": "",
+      "objectif": "Vérifier que le comportement se répète.",
+      "retex": {
+        "constat": "Même scénario : montée, perte de vitesse, décrochage.",
+        "cause": "Marge de stabilité trop faible, sans doute aggravée par la gouverne réglée à cabrer. La gouverne centrale, trop près du centre de gravité, corrige peu.",
+        "correction": "Plus de flèche, une aile vrillée et des gouvernes environ dix fois plus efficaces d'après le calcul. Filmer aussi de profil, avec un repère de hauteur."
+      }
+    }
+  ]
+}

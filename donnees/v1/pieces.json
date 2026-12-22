@@ -5,7 +5,7 @@
     "nombre": "14 (7 par demi-aile)",
     "procede": "laser",
     "materiau": "[À CONFIRMER : balsa ou contreplaqué] de 3 mm",
-    "masse": "[À COMPLÉTER]",
+    "masse": "3 g pour les 14",
     "reglages": [
       "Plaque de 3 mm",
       "Trou carré 10 × 10 mm pour le longeron",
@@ -18,12 +18,14 @@
     "nombre": "2 (un par demi-aile, imprimé en deux tronçons)",
     "procede": "impression",
     "materiau": "PLA-Aero (PLA moussant), 220 °C, débit 0,6",
-    "masse": "[À COMPLÉTER : environ 40 g estimés par demi-aile]",
+    "masse": "76 g par demi-aile (estimée par le slicer)",
     "reglages": [
       "Bambu Lab X2D",
-      "Imprimé debout, envergure à la verticale",
-      "3 parois, remplissage 0 %",
-      "Supports en arbre"
+      "Imprimé debout, envergure à la verticale, en deux tronçons",
+      "3 parois, 3 couches dessus et dessous",
+      "Remplissage gyroïde 10 %",
+      "Couches de 0,2 mm",
+      "8 h 47 d'impression par demi-aile"
     ],
     "pourquoi": "Le bord d'attaque doit reproduire exactement le nez du profil LA2573A : c'est la zone où la forme compte le plus pour l'aérodynamique. Le coffrage imprimé en D garde cette forme et rigidifie l'aile en torsion. Imprimé debout, le profil est dessiné couche par couche sans marches visibles sur le nez."
   },
@@ -32,9 +34,12 @@
     "nombre": "2",
     "procede": "impression",
     "materiau": "PLA-Aero, 220 °C",
-    "masse": "[À COMPLÉTER : environ 27 g estimés par côté]",
+    "masse": "25 g par demi-aile (estimée par le slicer)",
     "reglages": [
-      "[À COMPLÉTER : orientation, parois, remplissage]"
+      "1 paroi, 3 couches dessus et dessous",
+      "Sans remplissage",
+      "Couches de 0,2 mm",
+      "2 h 49 d'impression par demi-aile"
     ],
     "pourquoi": "Le bord de fuite porte le relèvement (reflex) du profil, qui rend l'aile volante stable sans empennage. Il doit être fin et rigide : l'impression donne cette forme directement, là où du bois devrait être poncé à la main."
   },
@@ -43,10 +48,12 @@
     "nombre": "2",
     "procede": "impression",
     "materiau": "PLA-Aero, 220 °C",
-    "masse": "[À COMPLÉTER : environ 15 g estimés par côté]",
+    "masse": "17 g par côté (estimée par le slicer)",
     "reglages": [
-      "3 parois",
-      "Remplissage gyroïde 15 %"
+      "3 parois, 5 couches dessous et 3 dessus",
+      "Remplissage gyroïde 15 %",
+      "Couches de 0,2 mm",
+      "1 h 54 d'impression par côté"
     ],
     "pourquoi": "Le winglet joue le rôle de dérive : il stabilise l'avion en lacet. Sa forme en trois dimensions (profil NACA 0008, raccord au saumon) serait très longue à fabriquer autrement qu'en impression."
   },
@@ -55,11 +62,12 @@
     "nombre": "1",
     "procede": "impression",
     "materiau": "PLA-Aero, 220 °C",
-    "masse": "[À COMPLÉTER : environ 10 g estimés]",
+    "masse": "9,6 g (estimée par le slicer)",
     "reglages": [
-      "3 parois",
+      "3 parois, 5 couches dessus et dessous",
       "Remplissage gyroïde 15 %",
-      "70 × 45 mm, articulée à 74 % de la corde"
+      "70 × 45 mm, articulée à 74 % de la corde",
+      "1 h 31 d'impression"
     ],
     "pourquoi": "La gouverne est commandée par le servo et le pilote automatique. Imprimée, elle reprend exactement le profil de la nacelle et intègre ses axes d'articulation."
   },
@@ -68,9 +76,12 @@
     "nombre": "1",
     "procede": "impression",
     "materiau": "PLA-Aero, 220 °C",
-    "masse": "[À COMPLÉTER : environ 69 g estimés]",
+    "masse": "38 g (estimée par le slicer)",
     "reglages": [
-      "[À CONFIRMER : 3 parois, remplissage 15 %]"
+      "2 parois, 3 couches dessus et dessous",
+      "Remplissage 10 %",
+      "Couches de 0,2 mm",
+      "6 h 14 d'impression"
     ],
     "pourquoi": "La nacelle loge la carte, la batterie et le servo, et reçoit le crochet de catapulte. Ses logements sont dessinés aux cotes des composants : l'impression les produit sans ajustage."
   },
@@ -78,10 +89,12 @@
     "titre": "Clé de longeron",
     "nombre": "1",
     "procede": "impression",
-    "materiau": "[À CONFIRMER]",
-    "masse": "[À COMPLÉTER]",
+    "materiau": "PLA-Aero, 220 °C",
+    "masse": "0,9 g (estimée par le slicer)",
     "reglages": [
-      "[À COMPLÉTER]"
+      "2 parois, 3 couches dessus et dessous",
+      "Remplissage 10 %",
+      "15 min d'impression"
     ],
     "pourquoi": "Elle relie les deux longerons au centre de l'avion, avec l'angle de la flèche et du dièdre."
   },
@@ -90,7 +103,7 @@
     "nombre": "2",
     "procede": "achete",
     "materiau": "Tube carré en carbone 10 × 10 mm",
-    "masse": "[À COMPLÉTER : environ 27 g estimés par côté]",
+    "masse": "54 g pour les deux",
     "reglages": [
       "Coupé à longueur"
     ],
@@ -101,25 +114,16 @@
     "nombre": "1",
     "procede": "achete",
     "materiau": "[À COMPLÉTER : carte et centrale inertielle]",
-    "masse": "[À COMPLÉTER]",
+    "masse": "30 g",
     "reglages": [],
     "pourquoi": "Elle détecte le lancement à la catapulte et fait tourner le pilote automatique en tangage."
-  },
-  "module": {
-    "titre": "Module électronique",
-    "nombre": "1",
-    "procede": "achete",
-    "materiau": "[À COMPLÉTER : nom du module]",
-    "masse": "[À COMPLÉTER]",
-    "reglages": [],
-    "pourquoi": "[À COMPLÉTER]"
   },
   "servo": {
     "titre": "Servomoteur",
     "nombre": "1",
     "procede": "achete",
     "materiau": "[À COMPLÉTER : référence]",
-    "masse": "[À COMPLÉTER]",
+    "masse": "16 g",
     "reglages": [],
     "pourquoi": "Il braque la gouverne centrale sur ordre du pilote automatique."
   },
@@ -128,7 +132,7 @@
     "nombre": "1",
     "procede": "achete",
     "materiau": "[À COMPLÉTER : référence]",
-    "masse": "55 g",
+    "masse": "52 g",
     "reglages": [],
     "pourquoi": "Placée le plus en arrière possible dans la nacelle : c'est elle qui règle le centrage."
   },
@@ -151,5 +155,19 @@
       "Tendu au fer puis rétracté au pistolet à air chaud"
     ],
     "pourquoi": "Entre le bord d'attaque et le bord de fuite, l'aile n'est faite que de nervures : le film ferme la surface pour quelques grammes seulement. Il n'apparaît pas dans la CAO, il est reconstruit ici d'après le profil."
+  },
+  "coque": {
+    "titre": "Coque de la nacelle",
+    "nombre": "1",
+    "procede": "impression",
+    "materiau": "PLA-Aero, 220 °C",
+    "masse": "9,8 g (estimée par le slicer)",
+    "reglages": [
+      "2 parois, 3 couches dessus et dessous",
+      "Remplissage 10 %",
+      "Couches de 0,2 mm",
+      "1 h 38 d'impression"
+    ],
+    "pourquoi": "La coque ferme le dessus de la nacelle et protège l'électronique. C'est une peau fine et courbe : l'impression la produit d'un seul tenant."
   }
 }

@@ -1,0 +1,20 @@
+{
+  "_aide": "Un objet par vol, du plus ancien au plus récent. statut : prevu, reussi, echec ou partiel. youtube : identifiant de la vidéo (vide si aucune).",
+  "vols": [
+    {
+      "titre": "Premier vol de la V2",
+      "date": "13 janvier 2027 (prévu)",
+      "statut": "prevu",
+      "lieu": "[À COMPLÉTER]",
+      "conditions": "[À COMPLÉTER]",
+      "configuration": "[À COMPLÉTER : masse et centre de gravité, à peser une fois l'avion monté]",
+      "youtube": "",
+      "objectif": "Vérifier la stabilité de la nouvelle aile, avec le pilote automatique.",
+      "retex": {
+        "constat": "À venir.",
+        "cause": "À venir.",
+        "correction": "À venir."
+      }
+    }
+  ]
+}
